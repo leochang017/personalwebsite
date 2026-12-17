@@ -98,7 +98,7 @@ onUnmounted(() => {
           and Latin signs, a fencing piste, a chessboard) redrawn as my own. Everything on it is my own content.
       </p>
       <p class="in">
-        Made with Vue 3, Three.js, GSAP and Lenis. The paper crane that follows your cursor, the dumpling and the whole
+        Made with Vue 3, Three.js, GSAP and Lenis. The dumpling and the whole
           arcade hall are built from primitives in code, with no downloaded models.
       </p>
     </div>

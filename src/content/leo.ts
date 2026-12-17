@@ -13,7 +13,7 @@ export const person = {
   email: "leochang017@gmail.com",
   github: "https://github.com/leochang017",
   instagram: "https://www.instagram.com/leo.c000/",
-  resume: "/LeoChangResume_November2026.pdf",
+  resume: "/LeoChangResume_December2026.pdf",
   photo: "/images/Leo.jpeg",
   /** The HD hero: the preloader card and the hero itself must use the same frame, or the entrance hand-off visibly changes resolution. */
   heroVideo: "/video/hero-hd.mp4",
@@ -101,13 +101,13 @@ export const projects: Project[] = [
   {
     slug: "stockml",
     title: "Stock Price Prediction ML",
-    category: "Research · independent",
-    status: "Independent research · accepted for publication in the Journal of Emerging Investigators",
+    category: "Published research · independent",
+    status: "Published in the Journal of Emerging Investigators · December 2026",
     role: "Lead researcher",
-    year: "Jun 2024 – 2025",
-    team: "With Aditya Saraf (Cornell) and Jenjen Chen",
+    year: "Jun 2024 – Dec 2026",
+    team: "First author, with Aditya Saraf (Cornell) and Jenjen Chen",
     tagline: "Does Twitter sentiment actually help LSTM stock prediction? A three-stock, 80K-tweet study says no.",
-    desc: "Lead researcher of an independent study testing whether Twitter sentiment improves LSTM stock prediction for AAPL, TSLA, and MSFT. Adding sentiment raised average RMSE by about 32% and contributed under 5% of predictive importance, evidence against the naive integration of social-media sentiment into price models. Accepted for publication in the Journal of Emerging Investigators.",
+    desc: "Lead researcher of an independent study testing whether Twitter sentiment improves LSTM stock prediction for AAPL, TSLA, and MSFT. Adding sentiment raised average RMSE by about 32% and contributed under 5% of predictive importance, evidence against the naive integration of social-media sentiment into price models. Published in the Journal of Emerging Investigators in December 2026.",
     overview: [
       "This research investigates whether incorporating Twitter sentiment improves LSTM-based stock price prediction. The study tested Apple, Tesla, and Microsoft, comparing baseline technical-indicator models against sentiment-enhanced variants over one year of data: a Kaggle dataset of 80,793 tweets covering 25 stocks (September 2021 to September 2022), filtered to the three target stocks and scored with TextBlob.",
       "A one-layer baseline LSTM trained on 21 technical indicators was compared against a three-layer sentiment-augmented LSTM that added five daily sentiment metrics (mean, standard deviation, count, minimum, and maximum polarity) over 60-day input windows, with batch normalization and L2 regularization. Both models used early stopping and dropout and were validated with five-fold time-series cross-validation that preserves chronological order.",
@@ -123,7 +123,7 @@ export const projects: Project[] = [
       "Five-fold time-series cross-validation, paired t-tests, permutation feature importance",
       "Seven figures covering model performance, per-stock predictions, significance, and directional accuracy",
     ],
-    stats: ["80K+ tweets", "3 stocks", "7 figures", "Accepted · JEI"],
+    stats: ["Published · JEI, Dec 2026", "80K+ tweets", "3 stocks", "7 figures"],
     tech: ["Python", "TensorFlow/Keras", "scikit-learn", "TextBlob", "SciPy", "pandas"],
     visual: {
       kind: "figures",
@@ -137,7 +137,10 @@ export const projects: Project[] = [
         { src: "/images/stock-prediction/Figure7_Directional_Accuracy_Comparison_v2.png", caption: "Fig. 7 · Directional accuracy" },
       ],
     },
-    links: [],
+    links: [
+      { label: "Read the paper (JEI)", href: "https://emerginginvestigators.org/articles/24-083" },
+      { label: "DOI 10.59720/24-083", href: "https://doi.org/10.59720/24-083" },
+    ],
   },
   {
     slug: "napkinnotes",
@@ -545,6 +548,7 @@ export const awards: { title: string; detail: string; year: string }[] = [
   { title: "Science Olympiad Regionals, 3rd", detail: "Helicopter", year: "2025, 2026" },
   { title: "National Economics Challenge, 4th", detail: "California States", year: "2024" },
   { title: "HackBAC Hackathon, 3rd", detail: "Social justice theme", year: "2024" },
+  { title: "Journal of Emerging Investigators", detail: "Published research paper, first author", year: "2026" },
   { title: "PYAA Gold Medal", detail: "Short story \"Dear Lao-Lao\"", year: "2026" },
   { title: "Scholastic Silver Key", detail: "\"Legacy\"", year: "2024" },
   { title: "Scholastic Silver Key", detail: "\"My Grandfather's Voice\"", year: "2023" },
@@ -559,7 +563,7 @@ export const skills = {
 };
 
 export const facets = [
-  { label: "Researcher", line: "Researching whether LLM agents can fairly share solar power during a grid outage, with Prof. Yongfeng Zhang at Rutgers." },
+  { label: "Researcher", line: "Published in the Journal of Emerging Investigators. Now researching whether LLM agents can fairly share solar power during a grid outage, with Prof. Yongfeng Zhang at Rutgers." },
   { label: "Intern", line: "Interned at a quantum chip company in Beijing and a civil engineering lab in Seoul." },
   { label: "Fencer", line: "Varsity saber captain, 2nd at NJSIAA District 6, competing since age six." },
   { label: "Editor", line: "Editor in chief of The Spokesman, leading 11 editors and 36 contributors." },
@@ -674,6 +678,7 @@ export const achievements: Achievement[] = [
   { medal: "1ST", tier: "gold", level: "Regional", domain: "STEM", year: "2023", title: "PClassic Programming Competition", detail: "1st place · University of Pennsylvania · Fall 2023", logo: "/images/pclassic.png", photo: { src: "/images/achievements/pclassic-team.jpg", alt: "The winning PClassic team wearing their crowns at Penn Engineering" } },
   { medal: "1ST", tier: "gold", level: "National", domain: "ATHLETICS", year: "2025", title: "USA Dance National DanceSport Champion", detail: "Youth Pre-Champ Standard · won as a sophomore", logo: "/images/usadance.png", gallery: nationalsPhotos, moreGallery: ballroomGallery, featured: true },
   { medal: "GOLD", tier: "gold", level: "National", domain: "ARTS", year: "2026", title: "PYAA Gold Medal", detail: "“Dear Lao-Lao” · short story", logo: "/images/pyaa.png", photo: { src: "/images/achievements/pyaa-certificate.jpg", alt: "Progressive Young Artist Awards gold award certificate, short story" } },
+  { medal: "PUB", tier: "gold", level: "National", domain: "STEM", year: "2026", title: "Journal of Emerging Investigators", detail: "Published research paper · first author · Twitter sentiment and LSTM stock prediction", logo: "/images/jei.png" },
   { medal: "PSAT", tier: "silver", level: "National", domain: "ACADEMIC", year: "2026", title: "National Merit Commended Student", detail: "PSAT/NMSQT 1490 (730 reading, 760 math) · 2027 National Merit Scholarship Program · Letter of Commendation", logo: "/images/nmsc.svg", photo: { src: "/images/achievements/national-merit-commendation.jpg", alt: "National Merit Scholarship Program Letter of Commendation awarded to Leo Chang, PSAT/NMSQT 2025" } },
   { medal: "AP", tier: "silver", level: "National", domain: "ACADEMIC", year: "2026", title: "AP Scholar with Distinction", detail: "College Board · awarded June 24, 2026", logo: "/images/ap.svg", photo: { src: "/images/achievements/ap-scholar-with-distinction.jpg", alt: "AP Scholar with Distinction award certificate from the College Board, June 24, 2026" } },
   { medal: "2ND", tier: "silver", level: "Regional", domain: "ATHLETICS", year: "2025", title: "NJSIAA District 6 Fencing", detail: "2nd, individual & team (saber)", logo: "/images/njsiaa.jpg", photo: { src: "/images/achievements/njsiaa-district-6.jpg", alt: "The PDS fencing team after the NJSIAA District 6 championships" } },
@@ -732,6 +737,6 @@ export const stats = [
 export const pathways = [
   { word: "Projects", count: pad2(projects.length), desc: "research, a web app, a playable game", route: "projects" },
   { word: "Experience", count: pad2(experiences.length), desc: "research, internships & work", route: "experience" },
-  { word: "Achievements", count: String(achievements.length), desc: "placements, writing awards & published poetry", route: "achievements" },
+  { word: "Achievements", count: String(achievements.length), desc: "placements, writing awards & published work", route: "achievements" },
   { word: "About", count: "Me", desc: "bio, skills & coursework", route: "about" },
 ];

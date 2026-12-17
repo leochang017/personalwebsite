@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Editorial mode shell (leoparpeix.com study): preloader, navbar, Lenis,
- * page wipes between routes, the crane companion, cursor follower, footer,
+ * page wipes between routes, cursor follower, footer,
  * credits and grain. Pages are chosen from the shared route name.
  */
 import { computed, nextTick, onMounted, onUnmounted, ref, watch, type Component } from "vue";
@@ -11,7 +11,6 @@ import { useModeStore } from "../../stores/mode";
 import Navbar from "./components/Navbar.vue";
 import Preloader from "./components/Preloader.vue";
 import CursorFollower from "./components/CursorFollower.vue";
-import CompanionLayer from "./components/CompanionLayer.vue";
 import SiteFooter from "./components/SiteFooter.vue";
 import CreditsModal from "./components/CreditsModal.vue";
 import HomePage from "./pages/HomePage.vue";
@@ -40,7 +39,6 @@ const pageKey = computed(() => (typeof route.name === "string" && route.name in 
 const page = computed(() => pages[pageKey.value]);
 
 const wipe = ref<HTMLElement | null>(null);
-const companionEnabled = !coarsePointer && !reducedMotion;
 
 const PRELOAD_KEY = "ed.preloaded";
 function alreadyPreloaded() {
@@ -188,7 +186,6 @@ onUnmounted(() => {
       </Transition>
     </main>
     <div ref="wipe" class="wipe" aria-hidden="true" />
-    <CompanionLayer v-if="companionEnabled" />
     <CursorFollower v-if="!coarsePointer" />
     <CreditsModal />
     <ChatWidget />

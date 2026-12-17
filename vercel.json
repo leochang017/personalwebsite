@@ -6,8 +6,8 @@
   "installCommand": "npm ci",
   "redirects": [
     {
-      "source": "/LeoChangResume_October2026_v2.(pdf|docx)",
-      "destination": "/LeoChangResume_November2026.pdf",
+      "source": "/LeoChangResume_(October2026_v2|November2026).(pdf|docx)",
+      "destination": "/LeoChangResume_December2026.pdf",
       "permanent": false
     },
     {
