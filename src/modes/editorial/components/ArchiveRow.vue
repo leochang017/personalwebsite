@@ -15,14 +15,10 @@ const open = ref(false);
 const twoCols = computed(() => props.item.details.join(" ").length >= 900);
 /** logos and other small images sit centred at their own size instead of being stretched */
 const photos = computed(() => (props.item.photo ? [props.item.photo, ...(props.item.morePhotos ?? [])] : []));
-/** several photos: they run as one row under the text, each as wide as its aspect ratio so the heights match */
-const multi = computed(() => photos.value.length > 1);
-const photoRatio = ref<number[]>([]);
 const photoSmall = ref<boolean[]>([]);
 function onPhotoLoad(e: Event, i: number) {
   const img = e.target as HTMLImageElement;
   const panelW = img.parentElement?.clientWidth ?? 0;
-  if (img.naturalHeight) photoRatio.value[i] = img.naturalWidth / img.naturalHeight;
   // smaller than the panel both ways: show at natural size (never upscaled), capped at 70% width
   photoSmall.value[i] = img.naturalWidth < panelW && img.naturalHeight < 320;
 }
@@ -83,12 +79,12 @@ onUnmounted(() => tw?.kill());
       <div class="inner">
         <p class="full-role">{{ item.role }}</p>
         <p class="desc">{{ item.desc }}</p>
-        <div v-if="item.details.length || item.photo" class="details" :class="{ 'has-photo': !!item.photo && !multi, multi }">
-          <div class="detail-text" :class="{ cols: twoCols || multi }">
+        <div v-if="item.details.length || item.photo" class="details" :class="{ 'has-photo': !!item.photo }">
+          <div class="detail-text" :class="{ cols: twoCols }">
             <p v-for="(d, i) in item.details" :key="i" class="detail">{{ d }}</p>
           </div>
           <div v-if="photos.length" class="photos">
-            <figure v-for="(p, i) in photos" :key="p.src" class="photo" :style="multi ? { flex: `${photoRatio[i] ?? 1.5} 1 0` } : undefined">
+            <figure v-for="(p, i) in photos" :key="p.src" class="photo">
               <div class="photo-panel" :class="{ small: photoSmall[i] }">
                 <img :src="p.src" :alt="p.alt" loading="lazy" decoding="async" @load="onPhotoLoad($event, i)" />
               </div>
@@ -253,17 +249,11 @@ onUnmounted(() => tw?.kill());
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.multi .photos {
+/* several photos stack in the photo column */
+.photos {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 24px;
-  margin-top: 28px;
-}
-.multi .photo {
-  min-width: 0;
-}
-.multi .photo-panel img {
-  max-height: none;
 }
 .photo {
   margin: 0;
@@ -359,15 +349,6 @@ onUnmounted(() => tw?.kill());
   .detail-text.cols,
   .details:not(.has-photo) .detail-text {
     columns: 1;
-  }
-  .multi .photos {
-    flex-direction: column;
-    gap: 20px;
-    margin-top: 20px;
-  }
-  .multi .photo {
-    flex: none !important;
-    width: 100%;
   }
   .hl ul {
     grid-template-columns: 1fr;
