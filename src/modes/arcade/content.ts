@@ -176,7 +176,7 @@ export const NPCS: readonly NpcDef[] = [
     lines: [
       `Since ${startYear(tiRatana.period)} I've directed a remote education program at the ${tiRatana.org} in Kuala Lumpur.`,
       "Weekly Zoom lessons in English and science for 6+ years, more than 600 volunteer hours.",
-      "We raised $8,000+ for e-learning tools, and the program was featured in Malaysian press.",
+      "We raised $8,000+ for e-learning tools, and the program was featured in China Press, a Malaysian daily newspaper.",
       `At school I'm a ${sims.role.toLowerCase()} at the ${sims.org.split(" (")[0]}: drop-in math and science help for Upper School students, five periods a day.`,
     ],
   },
