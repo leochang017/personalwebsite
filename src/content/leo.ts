@@ -400,6 +400,8 @@ export type Leadership = {
   tags: string[];
   logo: string;
   photo?: { src: string; alt: string; credit?: string };
+  /** further photos, stacked under `photo` */
+  morePhotos?: { src: string; alt: string; credit?: string }[];
   links?: { label: string; href: string }[];
 };
 
@@ -424,7 +426,10 @@ export const leadership: Leadership[] = [
     ],
     tags: ["Community service", "Curriculum development", "Teaching", "Fundraising", "Program direction"],
     logo: "/images/orphanagelogo.png",
-    photo: { src: "/images/Orphanage.jpg", alt: "Malaysian newspaper coverage of the fundraiser and remote English lessons", credit: "Ti-Ratana Welfare Society" },
+    photo: { src: "/images/orgs/tiratana-zoom-lesson.jpg", alt: "Children at Ti-Ratana following a weekly Zoom lesson on the projector" },
+    morePhotos: [
+      { src: "/images/Orphanage.jpg", alt: "Malaysian newspaper coverage of the fundraiser and remote English lessons", credit: "Ti-Ratana Welfare Society" },
+    ],
   },
   {
     org: "The Spokesman",

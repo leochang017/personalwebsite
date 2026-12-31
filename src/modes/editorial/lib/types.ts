@@ -12,6 +12,8 @@ export interface ArchiveItem {
   tags: string[];
   logo?: string;
   photo?: { src: string; alt: string; credit?: string };
+  /** further photos, stacked under `photo` */
+  morePhotos?: { src: string; alt: string; credit?: string }[];
   links?: { label: string; href: string }[];
 }
 

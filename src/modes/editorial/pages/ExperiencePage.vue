@@ -34,6 +34,7 @@ const lead: ArchiveItem[] = leadership.map((l, i) => ({
   tags: l.tags,
   logo: l.logo,
   photo: l.photo,
+  morePhotos: l.morePhotos,
   links: l.links,
 }));
 
